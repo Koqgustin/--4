@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №4: Асинхронный JS с Cat API</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-paw"></i> Лабораторная работа №4: The Cat API</h1>
+            <p class="subtitle">Асинхронная работа с открытым API для получения случайных фотографий котиков с использованием fetch</p>
+        </header>
+        
+        <div class="api-info">
+            <h3><i class="fas fa-info-circle"></i> Информация об API</h3>
+            <p>Используется <strong>The Cat API</strong> - открытое API с коллекцией фотографий котов.</p>
+            <p>Endpoint: <code>https://api.thecatapi.com/v1/images/search</code></p>
+            <p>Метод: GET | Лимит: до 100 изображений за запрос</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3><i class="fas fa-download"></i> Всего загружено</h3>
+                <p id="totalLoaded">0</p>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-clock"></i> Последняя загрузка</h3>
+                <p id="lastLoad">-</p>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-server"></i> Статус API</h3>
+                <p id="apiStatus">✓ Работает</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="loadCatBtn" class="btn-primary">
+                <i class="fas fa-cat"></i> Получить одного кота
+            </button>
+            <button id="loadMoreBtn" class="btn-secondary">
+                <i class="fas fa-cats"></i> Получить 3 кота
+            </button>
+            <button id="loadManyBtn" class="btn-tertiary">
+                <i class="fas fa-layer-group"></i> Получить 10 котов
+            </button>
+            <button id="clearBtn" class="btn-danger">
+                <i class="fas fa-trash"></i> Очистить всё
+            </button>
+        </div>
+        
+        <div class="filter-controls">
+            <label for="filterSelect">Показать:</label>
+            <select id="filterSelect">
+                <option value="all">Все коты</option>
+                <option value="horizontal">Только горизонтальные</option>
+                <option value="vertical">Только вертикальные</option>
+            </select>
+            <button id="sortBtn" class="btn-sort">
+                <i class="fas fa-sort"></i> Сортировать по размеру
+            </button>
+        </div>
+        
+        <div id="message" class="message"></div>
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Загрузка данных с API...</p>
+        </div>
+        
+        <main id="secondContainer" class="main-content">
+            <div class="empty-state">
+                <i class="fas fa-cat fa-5x"></i>
+                <h3>Пока нет котов</h3>
+                <p>Нажмите любую кнопку выше, чтобы загрузить милых котиков!</p>
+                <p class="hint">API предоставляет случайные фотографии кошек со всего мира</p>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p><i class="fas fa-code"></i> Лабораторная работа №4: Асинхронный JavaScript с использованием fetch API</p>
+            <p class="note">Данные загружаются в реальном времени с The Cat API</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
